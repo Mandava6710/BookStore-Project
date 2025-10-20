@@ -1,11 +1,9 @@
 package com.book.catalog_service.domain;
 
-
 import jakarta.persistence.*;
 import jakarta.validation.constraints.DecimalMin;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
-
 import java.math.BigDecimal;
 
 @Entity
@@ -18,7 +16,8 @@ class ProductEntity {
     private Long id;
 
     @Column(nullable = false, unique = true)
-    @NotBlank(message = "Product code is required") private String code;
+    @NotBlank(message = "Product code is required")
+    private String code;
 
     @NotBlank(message = "Product name is required")
     @Column(nullable = false)
@@ -28,8 +27,7 @@ class ProductEntity {
 
     private String imageUrl;
 
-    @NotNull(message = "Product price is required")
-    @DecimalMin("0.1")
+    @NotNull(message = "Product price is required") @DecimalMin("0.1")
     @Column(nullable = false)
     private BigDecimal price;
 
