@@ -8,6 +8,8 @@ vars:
   APPS_DC_FILE: "{{.DC_DIR}}/apps.yml"
   MONITORING_DC_FILE: "{{.DC_DIR}}/monitoring.yml"
   SLEEP_CMD: '{{if eq .GOOS "windows"}}timeout{{else}}sleep{{end}}'
+  # Pass the Git SHA from environment or default to 'latest'
+  GIT_SHA: "{{default `latest` .GIT_SHA}}"
 
 tasks:
   default:
@@ -34,12 +36,13 @@ tasks:
       - "{{.MVNW}} -pl notification-service test"
 
   build:
+    parallel: true
     cmds:
-      - "{{.MVNW}} -pl catalog-service spring-boot:build-image -DskipTests"
-      - "{{.MVNW}} -pl order-service spring-boot:build-image -DskipTests"
-      - "{{.MVNW}} -pl notification-service spring-boot:build-image -DskipTests"
-      - "{{.MVNW}} -pl api-gateway spring-boot:build-image -DskipTests"
-      - "{{.MVNW}} -pl bookstore-webapp spring-boot:build-image -DskipTests"
+      - "{{.MVNW}} -pl catalog-service spring-boot:build-image -DskipTests -Dspring-boot.build-image.imageName=mandava6710/bookstore-catalog-service:${GIT_SHA}"
+#      - "{{.MVNW}} -pl order-service spring-boot:build-image -DskipTests -Dspring-boot.build-image.imageName=mandava6710/bookstore-order-service:${GIT_SHA}"
+#      - "{{.MVNW}} -pl notification-service spring-boot:build-image -DskipTests -Dspring-boot.build-image.imageName=mandava6710/bookstore-notification-service:${GIT_SHA}"
+#      - "{{.MVNW}} -pl api-gateway spring-boot:build-image -DskipTests -Dspring-boot.build-image.imageName=mandava6710/bookstore-api-gateway:${GIT_SHA}"
+#      - "{{.MVNW}} -pl bookstore-webapp spring-boot:build-image -DskipTests -Dspring-boot.build-image.imageName=mandava6710/bookstore-webapp:${GIT_SHA}"
 
   start_infra:
     cmds:

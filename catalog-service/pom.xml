@@ -127,11 +127,12 @@
             <plugin>
                 <groupId>org.springframework.boot</groupId>
                 <artifactId>spring-boot-maven-plugin</artifactId>
+                <version>3.5.6</version>
                 <configuration>
                     <image>
                         <name>ganesh/bookstore-catalog-service</name>
-                        <builder>paketobuildpacks/builder:full</builder>
-                        <runImage>paketobuildpacks/run:full-cnb</runImage>
+                        <builder>paketobuildpacks/builder-jammy-base</builder>
+
                         <env>
                             <BP_JVM_VERSION>21</BP_JVM_VERSION>
                         </env>
